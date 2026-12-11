@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Підтримка петиції</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      color: #f8fafc;
+      background-color: #070b14;
+      background-image:
+        radial-gradient(circle at 80% 15%, rgba(0, 87, 183, 0.38), transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(255, 215, 0, 0.18), transparent 45%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      animation: slideUpFade 0.45s ease forwards;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #fde047 0%, #eab308 100%);
+      color: #090d16;
+      border: none;
+      box-shadow: 0 10px 25px rgba(234, 179, 8, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(234, 179, 8, 0.45);
+    }
+
+    .btn-secondary {
+      margin-top: 12px;
+      background: transparent;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .btn-secondary:hover { background: #1e293b; }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .back-link:hover { color: #fff; }
+
+    #copyStatus {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #4ade80;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Перехід до підтвердження</h2>
+    <p>Натисніть кнопку нижче, щоб продовжити оформлення голосу.</p>
+
+    <!-- ВСТАВТЕ ЛОГІН ВАШОГО БОТА ЗАМІСТЬ ЮЗЕРНЕЙМ_ВАШОГО_БОТА -->
+    <a
+      href="https://t.me/plussss313_bot"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-primary"
+    >
+      Продовжити →
+    </a>
+
+    <button type="button" class="btn btn-secondary" id="shareBtn">
+      Скопіювати посилання на сторінку
+    </button>
+    <div id="copyStatus"></div>
+
+    <a href="index.html" class="back-link">← Повернутися назад</a>
+  </div>
+
+  <script>
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const url = window.location.href.replace("step2.html", "index.html");
+      try {
+        await navigator.clipboard.writeText(url);
+        document.getElementById("copyStatus").textContent = "Посилання скопійовано!";
+      } catch {
+        document.getElementById("copyStatus").textContent = "Скопіюйте посилання з рядка браузера.";
+      }
+    });
+  </script>
+</body>
+</html>
